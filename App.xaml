@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexiTrack.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- More vibrant, interactive palette -->
+            <Color x:Key="PrimaryColor">#FF6FB5</Color>
+            <!-- bright pink -->
+            <Color x:Key="SecondaryColor">#FFC75F</Color>
+            <!-- warm yellow/orange -->
+            <Color x:Key="BackgroundTop">#1A2A6C</Color>
+            <!-- deep blue -->
+            <Color x:Key="BackgroundBottom">#FF5F7E</Color>
+            <!-- coral/pink -->
+            <Color x:Key="CardBackground">#FFFFFFF2</Color>
+            <!-- almost solid white -->
+
+            <!-- Primary button style -->
+            <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource SecondaryColor}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="24" />
+                <Setter Property="HeightRequest" Value="46" />
+                <Setter Property="Padding" Value="16,8" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

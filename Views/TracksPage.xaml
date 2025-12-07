@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexiTrack.Views.TracksPage"
+             x:Name="TracksPageRoot"
+             Title="Tracks">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource BackgroundTop}" Offset="0.0" />
+            <GradientStop Color="{StaticResource BackgroundBottom}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        <Label Text="Your tracks"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="White" />
+
+        <Button Text="+ Add Track"
+                Style="{StaticResource PrimaryButtonStyle}"
+                Command="{Binding CreateTrackCommand}" />
+
+        <CollectionView ItemsSource="{Binding Tracks}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource CardBackground}"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="0"
+                            Margin="0,8,0,8">
+                        <Border.Shadow>
+                            <Shadow Brush="#33000000"
+                                    Offset="0,4"
+                                    Radius="12" />
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Padding="14" Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#222" />
+                                    <Label Text="{Binding Category}"
+                                           FontSize="13"
+                                           TextColor="#666" />
+                                </VerticalStackLayout>
+
+                                <!-- Color indicator uses DisplayColor -->
+                                <Border Grid.Column="1"
+                                        WidthRequest="24"
+                                        HeightRequest="24"
+                                        BackgroundColor="{Binding DisplayColor}"
+                                        StrokeShape="RoundRectangle 12"
+                                        VerticalOptions="Center" />
+                            </Grid>
+
+                            <!-- Delete track button -->
+                            <Button Text="Delete track"
+                                    BackgroundColor="#FF4D4D"
+                                    TextColor="White"
+                                    CornerRadius="18"
+                                    HeightRequest="32"
+                                    HorizontalOptions="End"
+                                    Command="{Binding Source={x:Reference TracksPageRoot}, Path=BindingContext.DeleteTrackCommand}"
+                                    CommandParameter="{Binding}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexiTrack.Views.CreateTrackPage"
+             Title="New Track">
+
+    <!-- Gradient background like your other pages -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource BackgroundTop}" Offset="0.0" />
+            <GradientStop Color="{StaticResource BackgroundBottom}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Label Text="Create a new track"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="White" />
+
+            <!-- Card -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 24"
+                    StrokeThickness="0">
+                <Border.Shadow>
+                    <Shadow Brush="#33000000"
+                            Offset="0,6"
+                            Radius="14" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Padding="20" Spacing="16">
+
+                    <!-- Track name -->
+                    <Label Text="Track name"
+                           FontAttributes="Bold"
+                           TextColor="#333" />
+
+                    <Entry Text="{Binding Name}"
+                           Placeholder="e.g. Python practice"
+                           TextColor="#222"
+                           PlaceholderColor="#999"
+                           BackgroundColor="#FFF5E1" />
+
+                    <!-- Track type dropdown -->
+                    <Label Text="Track type"
+                           FontAttributes="Bold"
+                           TextColor="#333"
+                           Margin="0,8,0,0" />
+
+                    <Picker Title="Choose type"
+                            ItemsSource="{Binding TrackTypes}"
+                            SelectedItem="{Binding SelectedTrackType}"
+                            TextColor="#222"
+                            BackgroundColor="#FFF5E1" />
+
+                    <!-- Color dropdown -->
+                    <Label Text="Color"
+                           FontAttributes="Bold"
+                           TextColor="#333"
+                           Margin="0,8,0,0" />
+
+                    <Picker Title="Choose color"
+                            ItemsSource="{Binding ColorOptions}"
+                            SelectedItem="{Binding SelectedColor}"
+                            TextColor="#222"
+                            BackgroundColor="#FFF5E1" />
+
+                    <Label Text="You can leave the default color if you are not sure."
+                           FontSize="12"
+                           TextColor="#777" />
+
+                    <!-- Save button -->
+                    <Button Text="Save Track"
+                            Command="{Binding SaveTrackCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,16,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

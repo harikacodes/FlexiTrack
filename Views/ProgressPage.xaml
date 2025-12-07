@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexiTrack.Views.ProgressPage"
+             x:Name="ProgressPageRoot"
+             Title="Progress">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource BackgroundTop}" Offset="0.0" />
+            <GradientStop Color="{StaticResource BackgroundBottom}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Label Text="Progress overview"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="20"
+                   Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Sessions completed this week"
+                           FontSize="14"
+                           TextColor="#444" />
+                    <Label Text="{Binding CompletedThisWeek}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <CollectionView ItemsSource="{Binding Sessions}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBackground}"
+                                StrokeShape="RoundRectangle 18"
+                                StrokeThickness="0"
+                                Margin="0,8,0,8">
+                            <Border.Shadow>
+                                <Shadow Brush="#33000000"
+                                        Offset="0,4"
+                                        Radius="12" />
+                            </Border.Shadow>
+
+                            <VerticalStackLayout Padding="14" Spacing="4">
+
+                                <!-- Track name at top -->
+                                <Label Text="{Binding TrackName}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#222" />
+
+                                <Label Text="{Binding ScheduledDate, StringFormat='Date: {0:MMM dd, yyyy}'}"
+                                       FontSize="15"
+                                       TextColor="#222" />
+                                <Label Text="{Binding Time, StringFormat='Time: {0}'}"
+                                       FontSize="14"
+                                       TextColor="#444" />
+                                <Label Text="{Binding Repetition, StringFormat='Repeat: {0}'}"
+                                       FontSize="13"
+                                       TextColor="#666" />
+                                <Label Text="{Binding IsCompleted, StringFormat='Completed: {0}'}"
+                                       FontSize="13"
+                                       TextColor="#666" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

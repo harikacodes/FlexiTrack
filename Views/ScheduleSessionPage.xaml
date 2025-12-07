@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexiTrack.Views.ScheduleSessionPage"
+             Title="Schedule">
+
+    <!-- Gradient Background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource BackgroundTop}" Offset="0.0" />
+            <GradientStop Color="{StaticResource BackgroundBottom}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- Page Title -->
+            <Label Text="Schedule a session"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Main Card -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="#44000000"
+                            Offset="0,6"
+                            Radius="16" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Track -->
+                    <Label Text="Select Track"
+                           FontAttributes="Bold"
+                           TextColor="#333" />
+
+                    <Picker ItemsSource="{Binding AvailableTracks}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedTrack}"
+                            Title="Choose a track"
+                            TextColor="#222"
+                            BackgroundColor="#FFF5E1" />
+
+                    <!-- Date -->
+                    <Label Text="Select Date"
+                           FontAttributes="Bold"
+                           TextColor="#333" />
+
+                    <DatePicker Date="{Binding SelectedDate}"
+                                TextColor="#222"
+                                BackgroundColor="#FFF5E1" />
+
+                    <!-- Time -->
+                    <Label Text="Time"
+                           FontAttributes="Bold"
+                           TextColor="#333" />
+
+                    <Entry Placeholder="e.g. 6:00 PM"
+                           Text="{Binding SelectedTime}"
+                           TextColor="#222"
+                           PlaceholderColor="#999"
+                           BackgroundColor="#FFF5E1" />
+
+                    <!-- Repeat -->
+                    <Label Text="Repeat"
+                           FontAttributes="Bold"
+                           TextColor="#333" />
+
+                    <Picker SelectedItem="{Binding Repetition}"
+                            TextColor="#222"
+                            BackgroundColor="#FFF5E1">
+                        <Picker.Items>
+                            <x:String>Once</x:String>
+                            <x:String>Daily</x:String>
+                            <x:String>Weekly</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!-- Save Button -->
+                    <Button Text="Save session"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding SaveSessionCommand}"
+                            Margin="0,20,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
